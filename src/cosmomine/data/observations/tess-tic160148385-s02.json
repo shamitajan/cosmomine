@@ -1,0 +1,28 @@
+{
+  "id": "tess-tic160148385-s02",
+  "object": "TIC 160148385",
+  "sector": 2,
+  "pipeline": "spoc-3.3.37-20181001",
+  "kind": "real",
+  "description": "TESS 2-minute simple aperture photometry: measured flux and its estimated error.",
+  "units": {
+    "sap_flux": "electron/s",
+    "sap_flux_err": "electron/s"
+  },
+  "rows_in_source": 19737,
+  "rows_kept": 18314,
+  "selection": "QUALITY == 0 and finite flux and error",
+  "origin": "MAST, high-level science product tess-data-alerts",
+  "origin_url": "https://archive.stsci.edu/",
+  "obtained_from": "https://files.pythonhosted.org/packages/a2/c8/9e7e352a78645cd49e33e8f4c5d20b562ee82fabbba5bb11dfe73ce7bb1a/eleanor-2.0.5.tar.gz",
+  "obtained_from_sha256": "e0b579e405c6a8c3f5cd48d3c26ec77ac57a07e61d34609a69a936b501376436",
+  "obtained_file": "eleanor-2.0.5/notebooks/hlsp_tess-data-alerts_tess_phot_00160148385-s02_tess_v1_lc.fits",
+  "obtained_file_sha256": "0fbd76d0da6ee794cff451b3e942cb08450e2e633da09aa033fb11e7f66863e6",
+  "obtained_note": "Second-hand copy shipped with the open-source eleanor package.",
+  "accessed": "2026-12-30",
+  "licence": "CC BY 4.0 (MAST policy for high-level science products)",
+  "licence_url": "https://archive.stsci.edu/publishing/data-use",
+  "credit": "This work includes data collected by the TESS mission, obtained from MAST at STScI. Funding for TESS is provided by NASA.",
+  "preprocessing": "Rows filtered as above; values written as the shortest decimal text that restores the same 32-bit number.",
+  "csv_sha256": "0f54688bbf526ebc6a9f378a114b7f5579e7ec675c052634d0f2348dd1d589aa"
+}

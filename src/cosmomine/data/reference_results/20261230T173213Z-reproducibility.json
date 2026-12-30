@@ -1,0 +1,163 @@
+{
+ "id": "20261230T173213Z-reproducibility",
+ "experiment": "reproducibility",
+ "title": "Experiment 1: reproducibility",
+ "started_utc": "2026-12-30T17:32:13Z",
+ "seconds": 8.73,
+ "environment": {
+  "cosmomine": "0.1.0",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 4,
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cryptography": "51.0.1",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1"
+ },
+ "config": {
+  "catalogue": "gaia-dr3-sample-1000",
+  "other_catalogue": "gaia-dr2-sample-1000",
+  "epoch": "2026.5",
+  "count": 64,
+  "quantum_exponent": 10,
+  "seed": "cosmomine experiments 1",
+  "reproducibility": {
+   "in_process_runs": 20,
+   "subprocess_runs": 3,
+   "epochs": [
+    "2016",
+    "2026.5",
+    "2100"
+   ],
+   "counts": [
+    64,
+    1000
+   ]
+  },
+  "sensitivity": {
+   "epoch_steps": [
+    "0.00000001",
+    "0.00001",
+    "0.0001",
+    "0.001",
+    "0.01",
+    "0.1",
+    "1",
+    "10"
+   ],
+   "precision_decimals": [
+    12,
+    10,
+    9,
+    8,
+    7,
+    6
+   ]
+  },
+  "entropy": {
+   "stream_sequences": 100,
+   "sequence_bits": 100000,
+   "short_sequence_bits": 10000,
+   "estimator_bits": 1000000,
+   "remeasure_trials": 2000,
+   "remeasure_exponents": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "performance": {
+   "message_bytes": [
+    16,
+    1024,
+    65536,
+    1048576,
+    16777216
+   ],
+   "repeats": 30,
+   "map_counts": [
+    16,
+    64,
+    256,
+    1000
+   ]
+  },
+  "security": {
+   "nonce_messages": 2000
+  }
+ },
+ "results": {
+  "maps": [
+   {
+    "epoch": "2016",
+    "count": 64,
+    "fingerprint": "b40ecb3f0eff25e812cc309ebe933309891d4a5ed1da0d4e36f1adc4704d532c"
+   },
+   {
+    "epoch": "2016",
+    "count": 1000,
+    "fingerprint": "a3ee9a71ba2fd49e9dd5d2aa373c8bd55d3a2640152ed7ce017b6ce6d4853985"
+   },
+   {
+    "epoch": "2026.5",
+    "count": 64,
+    "fingerprint": "812b7f03c261e611cce52c42729b46035068aec03e3c2eef6adab09628ba4b25"
+   },
+   {
+    "epoch": "2026.5",
+    "count": 1000,
+    "fingerprint": "1a1af7a16b5cfd9541935583119de3edc48c17f3cddfe3cfbe11854f637ff64a"
+   },
+   {
+    "epoch": "2100",
+    "count": 64,
+    "fingerprint": "f0076dc83da137a1f1c92ee9815446badfdcd1e23ff24caa006db649ca055eb5"
+   },
+   {
+    "epoch": "2100",
+    "count": 1000,
+    "fingerprint": "bc19c862c265ed545aac20395c787296a6f70e986889532884ccb0c71295976c"
+   }
+  ],
+  "conditions": [
+   {
+    "condition": "20 repeats in one process",
+    "identical": true
+   },
+   {
+    "condition": "catalogue rows in random order",
+    "identical": true
+   },
+   {
+    "condition": "separate process, TZ=UTC, PYTHONHASHSEED=1",
+    "identical": true,
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+   },
+   {
+    "condition": "separate process, TZ=Asia/Kolkata, PYTHONHASHSEED=2, LC_ALL=de_DE.UTF-8",
+    "identical": true,
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+   },
+   {
+    "condition": "separate process, TZ=America/New_York, PYTHONHASHSEED=3, LC_ALL=C",
+    "identical": true,
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+   },
+   {
+    "condition": "separate installation",
+    "identical": true,
+    "python": "3.11.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+   }
+  ],
+  "all_identical": true,
+  "separate_installations_tested": 1
+ }
+}

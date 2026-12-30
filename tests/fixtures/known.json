@@ -1,0 +1,13 @@
+{
+  "note": "TEST DATA. The key is published on purpose and protects nothing.",
+  "test_key": "cosmokey1_f8YXnrgDCvI9Kel_htjq9NUXgyqEzryTggJscsGE3q3E4C0m",
+  "plaintext": "Opened on another installation. Same stars, same epoch, same map.",
+  "reference_fingerprints": [
+    "b40ecb3f0eff25e812cc309ebe933309891d4a5ed1da0d4e36f1adc4704d532c",
+    "a3ee9a71ba2fd49e9dd5d2aa373c8bd55d3a2640152ed7ce017b6ce6d4853985",
+    "812b7f03c261e611cce52c42729b46035068aec03e3c2eef6adab09628ba4b25",
+    "1a1af7a16b5cfd9541935583119de3edc48c17f3cddfe3cfbe11854f637ff64a",
+    "f0076dc83da137a1f1c92ee9815446badfdcd1e23ff24caa006db649ca055eb5",
+    "bc19c862c265ed545aac20395c787296a6f70e986889532884ccb0c71295976c"
+  ]
+}

@@ -1,0 +1,486 @@
+{
+ "id": "20261230T173222Z-sensitivity",
+ "experiment": "sensitivity",
+ "title": "Experiment 2: sensitivity",
+ "started_utc": "2026-12-30T17:32:22Z",
+ "seconds": 0.73,
+ "environment": {
+  "cosmomine": "0.1.0",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 4,
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cryptography": "51.0.1",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1"
+ },
+ "config": {
+  "catalogue": "gaia-dr3-sample-1000",
+  "other_catalogue": "gaia-dr2-sample-1000",
+  "epoch": "2026.5",
+  "count": 64,
+  "quantum_exponent": 10,
+  "seed": "cosmomine experiments 1",
+  "reproducibility": {
+   "in_process_runs": 20,
+   "subprocess_runs": 3,
+   "epochs": [
+    "2016",
+    "2026.5",
+    "2100"
+   ],
+   "counts": [
+    64,
+    1000
+   ]
+  },
+  "sensitivity": {
+   "epoch_steps": [
+    "0.00000001",
+    "0.00001",
+    "0.0001",
+    "0.001",
+    "0.01",
+    "0.1",
+    "1",
+    "10"
+   ],
+   "precision_decimals": [
+    12,
+    10,
+    9,
+    8,
+    7,
+    6
+   ]
+  },
+  "entropy": {
+   "stream_sequences": 100,
+   "sequence_bits": 100000,
+   "short_sequence_bits": 10000,
+   "estimator_bits": 1000000,
+   "remeasure_trials": 2000,
+   "remeasure_exponents": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "performance": {
+   "message_bytes": [
+    16,
+    1024,
+    65536,
+    1048576,
+    16777216
+   ],
+   "repeats": 30,
+   "map_counts": [
+    16,
+    64,
+    256,
+    1000
+   ]
+  },
+  "security": {
+   "nonce_messages": 2000
+  }
+ },
+ "results": {
+  "baseline": {
+   "catalogue": "gaia-dr3-sample-1000",
+   "epoch": "2026.5",
+   "stars": 64,
+   "quantum_exponent": 10,
+   "fingerprint": "812b7f03c261e611cce52c42729b46035068aec03e3c2eef6adab09628ba4b25"
+  },
+  "cases": [
+   {
+    "group": "no real change",
+    "change": "rows in random order",
+    "catalogue_digest_changed": false,
+    "geometry_changed": false,
+    "fingerprint_changed": false,
+    "stars_kept": 64,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 0,
+    "as_expected": true
+   },
+   {
+    "group": "no real change",
+    "change": "a trailing zero added to every value",
+    "catalogue_digest_changed": false,
+    "geometry_changed": false,
+    "fingerprint_changed": false,
+    "stars_kept": 64,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 0,
+    "as_expected": true
+   },
+   {
+    "group": "no real change",
+    "change": "epoch written as J2026.50",
+    "catalogue_digest_changed": false,
+    "geometry_changed": false,
+    "fingerprint_changed": false,
+    "stars_kept": 64,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 0,
+    "as_expected": true
+   },
+   {
+    "group": "epoch",
+    "change": "+0.00000001 yr",
+    "catalogue_digest_changed": false,
+    "geometry_changed": false,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 127,
+    "as_expected": true
+   },
+   {
+    "group": "epoch",
+    "change": "+0.00001 yr",
+    "catalogue_digest_changed": false,
+    "geometry_changed": false,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 119,
+    "as_expected": true
+   },
+   {
+    "group": "epoch",
+    "change": "+0.0001 yr",
+    "catalogue_digest_changed": false,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 2,
+    "order_changed": false,
+    "largest_shift_mas": 0.020626480624700003,
+    "fingerprint_bits_changed": 120,
+    "as_expected": true
+   },
+   {
+    "group": "epoch",
+    "change": "+0.001 yr",
+    "catalogue_digest_changed": false,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 24,
+    "order_changed": false,
+    "largest_shift_mas": 0.09452240878322778,
+    "fingerprint_bits_changed": 123,
+    "as_expected": true
+   },
+   {
+    "group": "epoch",
+    "change": "+0.01 yr",
+    "catalogue_digest_changed": false,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 62,
+    "order_changed": false,
+    "largest_shift_mas": 0.858666292124961,
+    "fingerprint_bits_changed": 127,
+    "as_expected": true
+   },
+   {
+    "group": "epoch",
+    "change": "+0.1 yr",
+    "catalogue_digest_changed": false,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 64,
+    "order_changed": false,
+    "largest_shift_mas": 8.650023967866453,
+    "fingerprint_bits_changed": 137,
+    "as_expected": true
+   },
+   {
+    "group": "epoch",
+    "change": "+1 yr",
+    "catalogue_digest_changed": false,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 64,
+    "order_changed": false,
+    "largest_shift_mas": 86.52926873186651,
+    "fingerprint_bits_changed": 128,
+    "as_expected": true
+   },
+   {
+    "group": "epoch",
+    "change": "+10 yr",
+    "catalogue_digest_changed": false,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 64,
+    "order_changed": false,
+    "largest_shift_mas": 865.2980284796997,
+    "fingerprint_bits_changed": 124,
+    "as_expected": true
+   },
+   {
+    "group": "position",
+    "change": "declination of one selected star +0.001 mas",
+    "catalogue_digest_changed": true,
+    "geometry_changed": false,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 142,
+    "as_expected": true
+   },
+   {
+    "group": "position",
+    "change": "declination of one selected star +0.1 mas",
+    "catalogue_digest_changed": true,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 1,
+    "order_changed": false,
+    "largest_shift_mas": 0.11107699755517615,
+    "fingerprint_bits_changed": 125,
+    "as_expected": true
+   },
+   {
+    "group": "position",
+    "change": "declination of one selected star +1 mas",
+    "catalogue_digest_changed": true,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 1,
+    "order_changed": false,
+    "largest_shift_mas": 1.0134300227189614,
+    "fingerprint_bits_changed": 117,
+    "as_expected": true
+   },
+   {
+    "group": "position",
+    "change": "declination of one selected star +1 arcsec",
+    "catalogue_digest_changed": true,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 1,
+    "order_changed": false,
+    "largest_shift_mas": 999.9963079420294,
+    "fingerprint_bits_changed": 134,
+    "as_expected": true
+   },
+   {
+    "group": "position",
+    "change": "declination of one unselected star +1 arcsec",
+    "catalogue_digest_changed": true,
+    "geometry_changed": false,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 138,
+    "as_expected": true
+   },
+   {
+    "group": "proper motion",
+    "change": "pmdec of one selected star +1 mas/yr",
+    "catalogue_digest_changed": true,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 1,
+    "order_changed": false,
+    "largest_shift_mas": 10.503274521520119,
+    "fingerprint_bits_changed": 128,
+    "as_expected": true
+   },
+   {
+    "group": "selection",
+    "change": "one selected star removed",
+    "catalogue_digest_changed": true,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 63,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 132,
+    "as_expected": true
+   },
+   {
+    "group": "selection",
+    "change": "one more star requested",
+    "catalogue_digest_changed": false,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 136,
+    "as_expected": true
+   },
+   {
+    "group": "catalogue version",
+    "change": "same rows, different release label",
+    "catalogue_digest_changed": true,
+    "geometry_changed": false,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 121,
+    "as_expected": true
+   },
+   {
+    "group": "catalogue version",
+    "change": "Gaia DR2 sample instead of DR3 (different stars)",
+    "catalogue_digest_changed": true,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 0,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": null,
+    "fingerprint_bits_changed": 120,
+    "as_expected": true
+   },
+   {
+    "group": "precision",
+    "change": "ra and dec rounded to 12 decimals of a degree",
+    "catalogue_digest_changed": true,
+    "geometry_changed": false,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 125,
+    "as_expected": true
+   },
+   {
+    "group": "precision",
+    "change": "ra and dec rounded to 10 decimals of a degree",
+    "catalogue_digest_changed": true,
+    "geometry_changed": false,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 0,
+    "order_changed": false,
+    "largest_shift_mas": 0.0,
+    "fingerprint_bits_changed": 125,
+    "as_expected": true
+   },
+   {
+    "group": "precision",
+    "change": "ra and dec rounded to 9 decimals of a degree",
+    "catalogue_digest_changed": true,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 4,
+    "order_changed": false,
+    "largest_shift_mas": 0.020626480624700003,
+    "fingerprint_bits_changed": 119,
+    "as_expected": true
+   },
+   {
+    "group": "precision",
+    "change": "ra and dec rounded to 8 decimals of a degree",
+    "catalogue_digest_changed": true,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 37,
+    "order_changed": false,
+    "largest_shift_mas": 0.035726112423315436,
+    "fingerprint_bits_changed": 114,
+    "as_expected": true
+   },
+   {
+    "group": "precision",
+    "change": "ra and dec rounded to 7 decimals of a degree",
+    "catalogue_digest_changed": true,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 64,
+    "order_changed": false,
+    "largest_shift_mas": 0.2240609313321104,
+    "fingerprint_bits_changed": 129,
+    "as_expected": true
+   },
+   {
+    "group": "precision",
+    "change": "ra and dec rounded to 6 decimals of a degree",
+    "catalogue_digest_changed": true,
+    "geometry_changed": true,
+    "fingerprint_changed": true,
+    "stars_kept": 64,
+    "stars_in_new_cell": 64,
+    "order_changed": false,
+    "largest_shift_mas": 2.066151588705902,
+    "fingerprint_bits_changed": 130,
+    "as_expected": true
+   }
+  ],
+  "all_as_expected": true,
+  "mean_fingerprint_bits_changed": 126.66666666666667,
+  "implementation_errors": {
+   "float64_instead_of_decimal": [
+    {
+     "quantum_exponent": 8,
+     "stars": 1000,
+     "stars_in_different_cell": 0
+    },
+    {
+     "quantum_exponent": 10,
+     "stars": 1000,
+     "stars_in_different_cell": 0
+    },
+    {
+     "quantum_exponent": 12,
+     "stars": 1000,
+     "stars_in_different_cell": 0
+    },
+    {
+     "quantum_exponent": 14,
+     "stars": 1000,
+     "stars_in_different_cell": 45
+    }
+   ],
+   "cos_dec_applied_twice": {
+    "stars": 64,
+    "stars_in_different_cell": 63
+   },
+   "how_told_apart": "If the catalogue digest and settings match but the fingerprint differs, the inputs are identical, so the fault is in an implementation."
+  }
+ }
+}

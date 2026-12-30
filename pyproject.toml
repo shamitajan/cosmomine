@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cosmomine"
+version = "0.1.0"
+description = "Experimental celestial-context encryption research prototype"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "cryptography>=46",
+  "numpy>=2.2",
+  "scipy>=1.15",
+  "flask>=3.1",
+  "waitress>=3.0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyerfa>=2.0.1", "ruff", "mypy"]
+
+[project.scripts]
+cosmomine = "cosmomine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cosmomine = ["data/**/*", "experiments/*.json", "web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 180
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["E501", "B905", "S101", "S603"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"tools/*" = ["S"]
+"src/cosmomine/experiments/*" = ["S311"]  # seeded generators, for repeatable experiments only
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "waitress.*"]
+ignore_missing_imports = true

@@ -1,0 +1,1121 @@
+{
+ "id": "20261230T173222Z-entropy",
+ "experiment": "entropy",
+ "title": "Experiment 3: entropy assessment",
+ "started_utc": "2026-12-30T17:32:22Z",
+ "seconds": 21.16,
+ "environment": {
+  "cosmomine": "0.1.0",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 4,
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cryptography": "51.0.1",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1"
+ },
+ "config": {
+  "catalogue": "gaia-dr3-sample-1000",
+  "other_catalogue": "gaia-dr2-sample-1000",
+  "epoch": "2026.5",
+  "count": 64,
+  "quantum_exponent": 10,
+  "seed": "cosmomine experiments 1",
+  "reproducibility": {
+   "in_process_runs": 20,
+   "subprocess_runs": 3,
+   "epochs": [
+    "2016",
+    "2026.5",
+    "2100"
+   ],
+   "counts": [
+    64,
+    1000
+   ]
+  },
+  "sensitivity": {
+   "epoch_steps": [
+    "0.00000001",
+    "0.00001",
+    "0.0001",
+    "0.001",
+    "0.01",
+    "0.1",
+    "1",
+    "10"
+   ],
+   "precision_decimals": [
+    12,
+    10,
+    9,
+    8,
+    7,
+    6
+   ]
+  },
+  "entropy": {
+   "stream_sequences": 100,
+   "sequence_bits": 100000,
+   "short_sequence_bits": 10000,
+   "estimator_bits": 1000000,
+   "remeasure_trials": 2000,
+   "remeasure_exponents": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "performance": {
+   "message_bytes": [
+    16,
+    1024,
+    65536,
+    1048576,
+    16777216
+   ],
+   "repeats": 30,
+   "map_counts": [
+    16,
+    64,
+    256,
+    1000
+   ]
+  },
+  "security": {
+   "nonce_messages": 2000
+  }
+ },
+ "results": {
+  "sources": [
+   {
+    "key": "os_csprng",
+    "title": "Operating-system generator (os.urandom)",
+    "kind": "operating system",
+    "credited_min_entropy": "8 per byte, by the design of the operating system",
+    "recomputed_from_public_files": false,
+    "bytes": 1250000,
+    "seconds_to_produce": 0.0026183830000263697,
+    "sp800_22": {
+     "sequences": 100,
+     "sequence_bits": 100000,
+     "tests": {
+      "Frequency": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 100,
+       "p_values_per_sequence": 1,
+       "median_p": 0.5168311898429404,
+       "proportion": 1.0,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.8343082601934075,
+       "verdict": "consistent"
+      },
+      "Block frequency": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 97,
+       "p_values_per_sequence": 1,
+       "median_p": 0.38385106849526474,
+       "proportion": 0.97,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.3041258164119104,
+       "verdict": "consistent"
+      },
+      "Runs": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 98,
+       "p_values_per_sequence": 1,
+       "median_p": 0.45291051372745866,
+       "proportion": 0.98,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.6786857852960748,
+       "verdict": "consistent"
+      },
+      "Longest run of ones": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 98,
+       "p_values_per_sequence": 1,
+       "median_p": 0.4912867692282598,
+       "proportion": 0.98,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.946307673764427,
+       "verdict": "consistent"
+      },
+      "Binary matrix rank": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 100,
+       "p_values_per_sequence": 1,
+       "median_p": 0.4622658961035487,
+       "proportion": 1.0,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.01559810019012497,
+       "verdict": "consistent"
+      },
+      "Spectral (DFT)": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 99,
+       "p_values_per_sequence": 1,
+       "median_p": 0.5232009008787764,
+       "proportion": 0.99,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.5749034238644553,
+       "verdict": "consistent"
+      },
+      "Cumulative sums": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 100,
+       "p_values_per_sequence": 2,
+       "median_p": 0.45473836925132444,
+       "proportion": 1.0,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.8513825753567951,
+       "verdict": "consistent"
+      },
+      "Serial": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 99,
+       "p_values_per_sequence": 2,
+       "median_p": 0.5358547151278985,
+       "proportion": 0.99,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.5749034238644555,
+       "verdict": "consistent"
+      },
+      "Approximate entropy": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 97,
+       "p_values_per_sequence": 1,
+       "median_p": 0.419877545430303,
+       "proportion": 0.97,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.06282072061787972,
+       "verdict": "consistent"
+      }
+     },
+     "consistent": 9,
+     "applicable": 9
+    },
+    "sp800_90b_per_bit": {
+     "most_common_value": 0.9961044611132414,
+     "collision": 0.9109611947406806,
+     "markov": 0.9983133204646439,
+     "t_tuple": 0.9216225644511836,
+     "longest_repeated_substring": 0.8771311987736251,
+     "minimum": 0.8771311987736251,
+     "tuple_length_capped": false,
+     "bits_tested": 1000000
+    },
+    "shannon_per_byte_plugin": 7.999861561573869
+   },
+   {
+    "key": "catalogue_values",
+    "title": "Gaia DR3 positions, motions and parallaxes",
+    "kind": "public, deterministic",
+    "credited_min_entropy": "0: anyone can recompute it from public files",
+    "recomputed_from_public_files": true,
+    "bytes": 40000,
+    "seconds_to_produce": 0.0034306550001019787,
+    "sp800_22": {
+     "sequences": 3,
+     "sequence_bits": 100000,
+     "tests": {
+      "Frequency": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 7.562095073198425e-37,
+       "verdict": "not consistent"
+      },
+      "Block frequency": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 1.5716193766495418e-28,
+       "verdict": "not consistent"
+      },
+      "Runs": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      },
+      "Longest run of ones": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 3.526750319275311e-130,
+       "verdict": "not consistent"
+      },
+      "Binary matrix rank": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 3,
+       "p_values_per_sequence": 1,
+       "median_p": 0.3814056758642365,
+       "verdict": "consistent"
+      },
+      "Spectral (DFT)": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 5.290236706159889e-31,
+       "verdict": "not consistent"
+      },
+      "Cumulative sums": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 0,
+       "p_values_per_sequence": 2,
+       "median_p": 3.781047536599323e-37,
+       "verdict": "not consistent"
+      },
+      "Serial": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 0,
+       "p_values_per_sequence": 2,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      },
+      "Approximate entropy": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      }
+     },
+     "consistent": 1,
+     "applicable": 9
+    },
+    "sp800_90b_per_bit": {
+     "most_common_value": 0.934419811894415,
+     "collision": 0.5948692131589939,
+     "markov": 0.8266269630532893,
+     "t_tuple": 0.6552670503881204,
+     "longest_repeated_substring": 0.9362863273956789,
+     "minimum": 0.5948692131589939,
+     "tuple_length_capped": false,
+     "bits_tested": 320000
+    },
+    "shannon_per_byte_plugin": 7.6963531465472865
+   },
+   {
+    "key": "catalogue_errors",
+    "title": "Gaia DR3 published standard errors",
+    "kind": "public, deterministic",
+    "credited_min_entropy": "0: anyone can recompute it from public files",
+    "recomputed_from_public_files": true,
+    "bytes": 20000,
+    "seconds_to_produce": 0.0024254939999082126,
+    "sp800_22": {
+     "sequences": 1,
+     "sequence_bits": 100000,
+     "tests": {
+      "Frequency": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 2.6878832961095094e-107,
+       "verdict": "not consistent"
+      },
+      "Block frequency": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 2.795169907803719e-14,
+       "verdict": "not consistent"
+      },
+      "Runs": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      },
+      "Longest run of ones": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 4.433093071600265e-19,
+       "verdict": "not consistent"
+      },
+      "Binary matrix rank": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 2.5350304387710323e-137,
+       "verdict": "not consistent"
+      },
+      "Spectral (DFT)": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 1.772075183755657e-279,
+       "verdict": "not consistent"
+      },
+      "Cumulative sums": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 2,
+       "median_p": 1.0902341841017075e-107,
+       "verdict": "not consistent"
+      },
+      "Serial": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 2,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      },
+      "Approximate entropy": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      }
+     },
+     "consistent": 0,
+     "applicable": 9
+    },
+    "sp800_90b_per_bit": {
+     "most_common_value": 0.8947924229713823,
+     "collision": 0.5809326862918646,
+     "markov": 0.7936781698731246,
+     "t_tuple": 0.725004248632883,
+     "longest_repeated_substring": 0.9300212798311531,
+     "minimum": 0.5809326862918646,
+     "tuple_length_capped": false,
+     "bits_tested": 160000
+    },
+    "shannon_per_byte_plugin": 7.161173619306146
+   },
+   {
+    "key": "map_cells",
+    "title": "Celestial map cells",
+    "kind": "public, deterministic",
+    "credited_min_entropy": "0: anyone can recompute it from public files",
+    "recomputed_from_public_files": true,
+    "bytes": 24000,
+    "seconds_to_produce": 0.001339717000064411,
+    "sp800_22": {
+     "sequences": 1,
+     "sequence_bits": 100000,
+     "tests": {
+      "Frequency": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      },
+      "Block frequency": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      },
+      "Runs": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      },
+      "Longest run of ones": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      },
+      "Binary matrix rank": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 2.5350304387710323e-137,
+       "verdict": "not consistent"
+      },
+      "Spectral (DFT)": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 4.816206797598661e-149,
+       "verdict": "not consistent"
+      },
+      "Cumulative sums": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 2,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      },
+      "Serial": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 2,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      },
+      "Approximate entropy": {
+       "applicable": true,
+       "sequences": 1,
+       "passed": 0,
+       "p_values_per_sequence": 1,
+       "median_p": 0.0,
+       "verdict": "not consistent"
+      }
+     },
+     "consistent": 0,
+     "applicable": 9
+    },
+    "sp800_90b_per_bit": {
+     "most_common_value": 0.7824158836935018,
+     "collision": 0.2163095632247329,
+     "markov": 0.38218370186074435,
+     "t_tuple": 0.13617589986690282,
+     "longest_repeated_substring": 0.4256864983585144,
+     "minimum": 0.13617589986690282,
+     "tuple_length_capped": false,
+     "bits_tested": 192000
+    },
+    "shannon_per_byte_plugin": 5.735407727477985
+   },
+   {
+    "key": "map_hash_stream",
+    "title": "SHA-256 stream seeded by the public map fingerprint",
+    "kind": "public, deterministic",
+    "credited_min_entropy": "0: anyone can recompute it from public files",
+    "recomputed_from_public_files": true,
+    "bytes": 1250000,
+    "seconds_to_produce": 0.02599485700011428,
+    "sp800_22": {
+     "sequences": 100,
+     "sequence_bits": 100000,
+     "tests": {
+      "Frequency": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 99,
+       "p_values_per_sequence": 1,
+       "median_p": 0.5692213741979067,
+       "proportion": 0.99,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.946307673764427,
+       "verdict": "consistent"
+      },
+      "Block frequency": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 97,
+       "p_values_per_sequence": 1,
+       "median_p": 0.5156820653299095,
+       "proportion": 0.97,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.4749856866480098,
+       "verdict": "consistent"
+      },
+      "Runs": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 98,
+       "p_values_per_sequence": 1,
+       "median_p": 0.44396222904518756,
+       "proportion": 0.98,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.8676916714977053,
+       "verdict": "consistent"
+      },
+      "Longest run of ones": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 97,
+       "p_values_per_sequence": 1,
+       "median_p": 0.5037049495362292,
+       "proportion": 0.97,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.4749856866480098,
+       "verdict": "consistent"
+      },
+      "Binary matrix rank": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 99,
+       "p_values_per_sequence": 1,
+       "median_p": 0.5263661627276852,
+       "proportion": 0.99,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.5749034238644555,
+       "verdict": "consistent"
+      },
+      "Spectral (DFT)": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 97,
+       "p_values_per_sequence": 1,
+       "median_p": 0.3920133390018453,
+       "proportion": 0.97,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.020547947731601856,
+       "verdict": "consistent"
+      },
+      "Cumulative sums": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 99,
+       "p_values_per_sequence": 2,
+       "median_p": 0.533653447729101,
+       "proportion": 0.99,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.14532611574989807,
+       "verdict": "consistent"
+      },
+      "Serial": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 99,
+       "p_values_per_sequence": 2,
+       "median_p": 0.5230577646347091,
+       "proportion": 0.99,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.8165367975972473,
+       "verdict": "consistent"
+      },
+      "Approximate entropy": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 98,
+       "p_values_per_sequence": 1,
+       "median_p": 0.4019156361193609,
+       "proportion": 0.98,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.0909359765798051,
+       "verdict": "consistent"
+      }
+     },
+     "consistent": 9,
+     "applicable": 9
+    },
+    "sp800_90b_per_bit": {
+     "most_common_value": 0.9960497875891815,
+     "collision": 0.8922477984178567,
+     "markov": 0.998639147378737,
+     "t_tuple": 0.9166248124393349,
+     "longest_repeated_substring": 0.9935335260171674,
+     "minimum": 0.8922477984178567,
+     "tuple_length_capped": false,
+     "bits_tested": 1000000
+    },
+    "shannon_per_byte_plugin": 7.999831914941589
+   },
+   {
+    "key": "tess_low_bits",
+    "title": "Low bits of real TESS brightness measurements",
+    "kind": "real observations, published",
+    "credited_min_entropy": "0: anyone can recompute it from public files",
+    "recomputed_from_public_files": true,
+    "bytes": 9104,
+    "seconds_to_produce": 2.4650000796100358e-06,
+    "sp800_22": {
+     "sequences": 7,
+     "sequence_bits": 10000,
+     "tests": {
+      "Frequency": {
+       "applicable": true,
+       "sequences": 7,
+       "passed": 7,
+       "p_values_per_sequence": 1,
+       "median_p": 0.47152499555850236,
+       "verdict": "consistent"
+      },
+      "Block frequency": {
+       "applicable": true,
+       "sequences": 7,
+       "passed": 7,
+       "p_values_per_sequence": 1,
+       "median_p": 0.17571931687083503,
+       "verdict": "consistent"
+      },
+      "Runs": {
+       "applicable": true,
+       "sequences": 7,
+       "passed": 7,
+       "p_values_per_sequence": 1,
+       "median_p": 0.5894192879628012,
+       "verdict": "consistent"
+      },
+      "Longest run of ones": {
+       "applicable": true,
+       "sequences": 7,
+       "passed": 7,
+       "p_values_per_sequence": 1,
+       "median_p": 0.4442788864664995,
+       "verdict": "consistent"
+      },
+      "Binary matrix rank": {
+       "applicable": false,
+       "reason": "needs at least 38912 bits"
+      },
+      "Spectral (DFT)": {
+       "applicable": true,
+       "sequences": 7,
+       "passed": 7,
+       "p_values_per_sequence": 1,
+       "median_p": 0.4628692987552163,
+       "verdict": "consistent"
+      },
+      "Cumulative sums": {
+       "applicable": true,
+       "sequences": 7,
+       "passed": 7,
+       "p_values_per_sequence": 2,
+       "median_p": 0.3802217795728753,
+       "verdict": "consistent"
+      },
+      "Serial": {
+       "applicable": true,
+       "sequences": 7,
+       "passed": 7,
+       "p_values_per_sequence": 2,
+       "median_p": 0.8278299909741574,
+       "verdict": "consistent"
+      },
+      "Approximate entropy": {
+       "applicable": true,
+       "sequences": 7,
+       "passed": 7,
+       "p_values_per_sequence": 1,
+       "median_p": 0.598771061575099,
+       "verdict": "consistent"
+      }
+     },
+     "consistent": 8,
+     "applicable": 8
+    },
+    "sp800_90b_per_bit": {
+     "most_common_value": 0.9802256345949591,
+     "collision": 0.8032220843868265,
+     "markov": 0.9845743477893897,
+     "t_tuple": 0.9249895553867725,
+     "longest_repeated_substring": 0.9649487036508653,
+     "minimum": 0.8032220843868265,
+     "tuple_length_capped": false,
+     "bits_tested": 72832
+    },
+    "shannon_per_byte_plugin": 7.978855560657339
+   },
+   {
+    "key": "tess_conditioned",
+    "title": "The same TESS bits after SHA-256",
+    "kind": "real observations, published",
+    "credited_min_entropy": "0: anyone can recompute it from public files",
+    "recomputed_from_public_files": true,
+    "bytes": 4544,
+    "seconds_to_produce": 0.00010913699998127413,
+    "sp800_22": {
+     "sequences": 3,
+     "sequence_bits": 10000,
+     "tests": {
+      "Frequency": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 3,
+       "p_values_per_sequence": 1,
+       "median_p": 0.41221610717162616,
+       "verdict": "consistent"
+      },
+      "Block frequency": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 3,
+       "p_values_per_sequence": 1,
+       "median_p": 0.4451070510771758,
+       "verdict": "consistent"
+      },
+      "Runs": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 3,
+       "p_values_per_sequence": 1,
+       "median_p": 0.4197942534739585,
+       "verdict": "consistent"
+      },
+      "Longest run of ones": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 3,
+       "p_values_per_sequence": 1,
+       "median_p": 0.11531905502346713,
+       "verdict": "consistent"
+      },
+      "Binary matrix rank": {
+       "applicable": false,
+       "reason": "needs at least 38912 bits"
+      },
+      "Spectral (DFT)": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 3,
+       "p_values_per_sequence": 1,
+       "median_p": 0.7135704037997468,
+       "verdict": "consistent"
+      },
+      "Cumulative sums": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 3,
+       "p_values_per_sequence": 2,
+       "median_p": 0.5238687175909469,
+       "verdict": "consistent"
+      },
+      "Serial": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 3,
+       "p_values_per_sequence": 2,
+       "median_p": 0.39635713391302063,
+       "verdict": "consistent"
+      },
+      "Approximate entropy": {
+       "applicable": true,
+       "sequences": 3,
+       "passed": 3,
+       "p_values_per_sequence": 1,
+       "median_p": 0.48861569708559627,
+       "verdict": "consistent"
+      }
+     },
+     "consistent": 8,
+     "applicable": 8
+    },
+    "sp800_90b_per_bit": {
+     "most_common_value": 0.9685520827492351,
+     "collision": 0.8043820120321515,
+     "markov": 0.9845250151100363,
+     "t_tuple": 0.9157206671115716,
+     "longest_repeated_substring": 0.9792975135733657,
+     "minimum": 0.8043820120321515,
+     "tuple_length_capped": false,
+     "bits_tested": 36352
+    },
+    "shannon_per_byte_plugin": 7.960252408605333
+   },
+   {
+    "key": "combined",
+    "title": "Operating-system secret mixed with TESS bits (HKDF)",
+    "kind": "operating system plus published observations",
+    "credited_min_entropy": "256 per 32-byte key, all from the operating system",
+    "recomputed_from_public_files": false,
+    "bytes": 1250000,
+    "seconds_to_produce": 0.4786430130000099,
+    "sp800_22": {
+     "sequences": 100,
+     "sequence_bits": 100000,
+     "tests": {
+      "Frequency": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 99,
+       "p_values_per_sequence": 1,
+       "median_p": 0.5333562617324757,
+       "proportion": 0.99,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.4943916864821225,
+       "verdict": "consistent"
+      },
+      "Block frequency": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 100,
+       "p_values_per_sequence": 1,
+       "median_p": 0.579791178821085,
+       "proportion": 1.0,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.10879095519400779,
+       "verdict": "consistent"
+      },
+      "Runs": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 97,
+       "p_values_per_sequence": 1,
+       "median_p": 0.4246951917668861,
+       "proportion": 0.97,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.011791392630075954,
+       "verdict": "consistent"
+      },
+      "Longest run of ones": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 99,
+       "p_values_per_sequence": 1,
+       "median_p": 0.5318169794862836,
+       "proportion": 0.99,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.9357164109139733,
+       "verdict": "consistent"
+      },
+      "Binary matrix rank": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 99,
+       "p_values_per_sequence": 1,
+       "median_p": 0.5024785847960784,
+       "proportion": 0.99,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.23680981521773165,
+       "verdict": "consistent"
+      },
+      "Spectral (DFT)": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 99,
+       "p_values_per_sequence": 1,
+       "median_p": 0.4953174280663061,
+       "proportion": 0.99,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.7791877161648364,
+       "verdict": "consistent"
+      },
+      "Cumulative sums": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 99,
+       "p_values_per_sequence": 2,
+       "median_p": 0.5457256676352996,
+       "proportion": 0.99,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.5341462169096916,
+       "verdict": "consistent"
+      },
+      "Serial": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 100,
+       "p_values_per_sequence": 2,
+       "median_p": 0.4932707612522005,
+       "proportion": 1.0,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.0043013108435008785,
+       "verdict": "consistent"
+      },
+      "Approximate entropy": {
+       "applicable": true,
+       "sequences": 100,
+       "passed": 97,
+       "p_values_per_sequence": 1,
+       "median_p": 0.541331204776555,
+       "proportion": 0.97,
+       "proportion_floor": 0.9601503768868014,
+       "uniformity_p": 0.7197465748240339,
+       "verdict": "consistent"
+      }
+     },
+     "consistent": 9,
+     "applicable": 9
+    },
+    "sp800_90b_per_bit": {
+     "most_common_value": 0.9961821586420794,
+     "collision": 0.9282116111351613,
+     "markov": 0.9978101483521968,
+     "t_tuple": 0.9216225644511836,
+     "longest_repeated_substring": 0.9569603303369045,
+     "minimum": 0.9216225644511836,
+     "tuple_length_capped": false,
+     "bits_tested": 1000000
+    },
+    "shannon_per_byte_plugin": 7.999840580735174
+   }
+  ],
+  "tess_noise": [
+   {
+    "id": "tess-tic160148385-s02",
+    "samples": 18314,
+    "median_error": 6.522289649999999,
+    "measured_noise": 6.277725767763429,
+    "noise_over_error": 0.9625033699267602,
+    "quantum": "median error / 4",
+    "marginal_min_entropy_per_sample": 2.8213019578104923,
+    "gaussian_theory_per_sample": 3.3295011714538054,
+    "seconds_per_sample": 120,
+    "meaning": "Bits an attacker would lack only if the measurement were fresh and never disclosed. For this published file the figure is 0."
+   },
+   {
+    "id": "tess-tic55652896-s01",
+    "samples": 18103,
+    "median_error": 8.179331,
+    "measured_noise": 8.087003135701064,
+    "noise_over_error": 0.9887120518415338,
+    "quantum": "median error / 4",
+    "marginal_min_entropy_per_sample": 2.882285521071774,
+    "gaussian_theory_per_sample": 3.3295011714538054,
+    "seconds_per_sample": 120,
+    "meaning": "Bits an attacker would lack only if the measurement were fresh and never disclosed. For this published file the figure is 0."
+   }
+  ],
+  "remeasurement": {
+   "kind": "simulation based on published covariances",
+   "stars": 1000,
+   "map_stars": 64,
+   "trials": 2000,
+   "rows": [
+    {
+     "at": "reference epoch",
+     "quantum_exponent": 5,
+     "cell_mas": 2062.648062470964,
+     "median_position_error_mas": 0.2714753071304009,
+     "stars_in_same_cell": 0.999659,
+     "log10_chance_whole_map_agrees": -0.00043440309172846373,
+     "uncertainty_bits_per_star": 0.0
+    },
+    {
+     "at": "reference epoch",
+     "quantum_exponent": 6,
+     "cell_mas": 206.26480624709637,
+     "median_position_error_mas": 0.2714753071304009,
+     "stars_in_same_cell": 0.996655,
+     "log10_chance_whole_map_agrees": -0.00803797929328059,
+     "uncertainty_bits_per_star": 0.0
+    },
+    {
+     "at": "reference epoch",
+     "quantum_exponent": 7,
+     "cell_mas": 20.626480624709636,
+     "median_position_error_mas": 0.2714753071304009,
+     "stars_in_same_cell": 0.966807,
+     "log10_chance_whole_map_agrees": -0.07879717234010172,
+     "uncertainty_bits_per_star": 0.0
+    },
+    {
+     "at": "reference epoch",
+     "quantum_exponent": 8,
+     "cell_mas": 2.0626480624709638,
+     "median_position_error_mas": 0.2714753071304009,
+     "stars_in_same_cell": 0.730172,
+     "log10_chance_whole_map_agrees": -0.7801172876606657,
+     "uncertainty_bits_per_star": 0.0
+    },
+    {
+     "at": "reference epoch",
+     "quantum_exponent": 9,
+     "cell_mas": 0.2062648062470964,
+     "median_position_error_mas": 0.2714753071304009,
+     "stars_in_same_cell": 0.19351849999999998,
+     "log10_chance_whole_map_agrees": -8.036067606087116,
+     "uncertainty_bits_per_star": 4.748144765469491
+    },
+    {
+     "at": "reference epoch",
+     "quantum_exponent": 10,
+     "cell_mas": 0.020626480624709637,
+     "median_position_error_mas": 0.2714753071304009,
+     "stars_in_same_cell": 0.011721,
+     "log10_chance_whole_map_agrees": -67.42694152374949,
+     "uncertainty_bits_per_star": 11.392000955244217
+    },
+    {
+     "at": "epoch 2026.5",
+     "quantum_exponent": 5,
+     "cell_mas": 2062.648062470964,
+     "median_position_error_mas": 3.4672384272964956,
+     "stars_in_same_cell": 0.995456,
+     "log10_chance_whole_map_agrees": -0.010210755745583949,
+     "uncertainty_bits_per_star": 0.0
+    },
+    {
+     "at": "epoch 2026.5",
+     "quantum_exponent": 6,
+     "cell_mas": 206.26480624709637,
+     "median_position_error_mas": 3.4672384272964956,
+     "stars_in_same_cell": 0.9552505,
+     "log10_chance_whole_map_agrees": -0.0960746763277893,
+     "uncertainty_bits_per_star": 0.0
+    },
+    {
+     "at": "epoch 2026.5",
+     "quantum_exponent": 7,
+     "cell_mas": 20.626480624709636,
+     "median_position_error_mas": 3.4672384272964956,
+     "stars_in_same_cell": 0.6654770000000001,
+     "log10_chance_whole_map_agrees": -0.98574365507468,
+     "uncertainty_bits_per_star": 0.0
+    },
+    {
+     "at": "epoch 2026.5",
+     "quantum_exponent": 8,
+     "cell_mas": 2.0626480624709638,
+     "median_position_error_mas": 3.4672384272964956,
+     "stars_in_same_cell": 0.15089249999999998,
+     "log10_chance_whole_map_agrees": -10.479548288904233,
+     "uncertainty_bits_per_star": 5.474386478165393
+    },
+    {
+     "at": "epoch 2026.5",
+     "quantum_exponent": 9,
+     "cell_mas": 0.2062648062470964,
+     "median_position_error_mas": 3.4672384272964956,
+     "stars_in_same_cell": 0.007339,
+     "log10_chance_whole_map_agrees": -80.61899566318642,
+     "uncertainty_bits_per_star": 12.118242667940118
+    },
+    {
+     "at": "epoch 2026.5",
+     "quantum_exponent": 10,
+     "cell_mas": 0.020626480624709637,
+     "median_position_error_mas": 3.4672384272964956,
+     "stars_in_same_cell": 8.549999999999999e-05,
+     "log10_chance_whole_map_agrees": null,
+     "uncertainty_bits_per_star": 18.762098857714843
+    }
+   ],
+   "note": "uncertainty_bits is the Gaussian entropy of the measurement error in units of one cell. It is not secret: COSMOMINE and any attacker both use the single published value."
+  },
+  "limits": [
+   "Statistical tests can reject a bad generator. They can never show that data is secret or unpredictable.",
+   "The estimators assume the attacker sees only the source's statistics. Here the attacker has the published files, so the credited entropy of every astronomical source is 0.",
+   "Only 9 of 15 SP 800-22 tests and 5 of 10 SP 800-90B estimators are implemented; neither is NIST's own validated software.",
+   "SP 800-90B asks for 1,000,000 raw consecutive samples. The TESS and Gaia sources have far fewer, and TESS cadences with quality flags were removed.",
+   "Results for the operating-system and combined sources differ slightly in every run, because fresh random bytes are drawn."
+  ],
+  "finding": "No astronomical source tested adds credited entropy, because each one is published and was recomputed exactly. The hash stream of public data gives results like the operating-system generator while containing no secret at all."
+ }
+}

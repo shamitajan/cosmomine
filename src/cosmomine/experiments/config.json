@@ -1,0 +1,13 @@
+{
+  "catalogue": "gaia-dr3-sample-1000",
+  "other_catalogue": "gaia-dr2-sample-1000",
+  "epoch": "2026.5",
+  "count": 64,
+  "quantum_exponent": 10,
+  "seed": "cosmomine experiments 1",
+  "reproducibility": {"in_process_runs": 20, "subprocess_runs": 3, "epochs": ["2016", "2026.5", "2100"], "counts": [64, 1000]},
+  "sensitivity": {"epoch_steps": ["0.00000001", "0.00001", "0.0001", "0.001", "0.01", "0.1", "1", "10"], "precision_decimals": [12, 10, 9, 8, 7, 6]},
+  "entropy": {"stream_sequences": 100, "sequence_bits": 100000, "short_sequence_bits": 10000, "estimator_bits": 1000000, "remeasure_trials": 2000, "remeasure_exponents": [5, 6, 7, 8, 9, 10]},
+  "performance": {"message_bytes": [16, 1024, 65536, 1048576, 16777216], "repeats": 30, "map_counts": [16, 64, 256, 1000]},
+  "security": {"nonce_messages": 2000}
+}

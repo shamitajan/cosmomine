@@ -1,0 +1,364 @@
+{
+ "id": "20261230T173253Z-security",
+ "experiment": "security",
+ "title": "Experiment 5: security tests",
+ "started_utc": "2026-12-30T17:32:53Z",
+ "seconds": 2.24,
+ "environment": {
+  "cosmomine": "0.1.0",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 4,
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cryptography": "51.0.1",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1"
+ },
+ "config": {
+  "catalogue": "gaia-dr3-sample-1000",
+  "other_catalogue": "gaia-dr2-sample-1000",
+  "epoch": "2026.5",
+  "count": 64,
+  "quantum_exponent": 10,
+  "seed": "cosmomine experiments 1",
+  "reproducibility": {
+   "in_process_runs": 20,
+   "subprocess_runs": 3,
+   "epochs": [
+    "2016",
+    "2026.5",
+    "2100"
+   ],
+   "counts": [
+    64,
+    1000
+   ]
+  },
+  "sensitivity": {
+   "epoch_steps": [
+    "0.00000001",
+    "0.00001",
+    "0.0001",
+    "0.001",
+    "0.01",
+    "0.1",
+    "1",
+    "10"
+   ],
+   "precision_decimals": [
+    12,
+    10,
+    9,
+    8,
+    7,
+    6
+   ]
+  },
+  "entropy": {
+   "stream_sequences": 100,
+   "sequence_bits": 100000,
+   "short_sequence_bits": 10000,
+   "estimator_bits": 1000000,
+   "remeasure_trials": 2000,
+   "remeasure_exponents": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "performance": {
+   "message_bytes": [
+    16,
+    1024,
+    65536,
+    1048576,
+    16777216
+   ],
+   "repeats": 30,
+   "map_counts": [
+    16,
+    64,
+    256,
+    1000
+   ]
+  },
+  "security": {
+   "nonce_messages": 2000
+  }
+ },
+ "results": {
+  "checks": [
+   {
+    "group": "round trip",
+    "check": "correct key opens the message",
+    "passed": true,
+    "detail": "content is identical"
+   },
+   {
+    "group": "wrong secret",
+    "check": "another random key",
+    "passed": true,
+    "detail": "refused: wrong_key_or_metadata"
+   },
+   {
+    "group": "wrong secret",
+    "check": "key with one bit changed",
+    "passed": true,
+    "detail": "refused: wrong_key_or_metadata"
+   },
+   {
+    "group": "wrong secret",
+    "check": "passphrase given instead of the key",
+    "passed": true,
+    "detail": "refused: invalid_key"
+   },
+   {
+    "group": "ciphertext",
+    "check": "one bit flipped in each of 86 ciphertext and tag bytes",
+    "passed": true,
+    "detail": "0 accepted"
+   },
+   {
+    "group": "ciphertext",
+    "check": "last byte removed",
+    "passed": true,
+    "detail": "refused: authentication_failed"
+   },
+   {
+    "group": "ciphertext",
+    "check": "one byte appended",
+    "passed": true,
+    "detail": "refused: authentication_failed"
+   },
+   {
+    "group": "metadata",
+    "check": "one bit flipped in each of 950 metadata bytes",
+    "passed": true,
+    "detail": "0 accepted"
+   },
+   {
+    "group": "metadata",
+    "check": "creation time changed",
+    "passed": true,
+    "detail": "refused: authentication_failed"
+   },
+   {
+    "group": "metadata",
+    "check": "message id changed",
+    "passed": true,
+    "detail": "refused: authentication_failed"
+   },
+   {
+    "group": "metadata",
+    "check": "nonce changed",
+    "passed": true,
+    "detail": "refused: authentication_failed"
+   },
+   {
+    "group": "metadata",
+    "check": "cipher name changed",
+    "passed": true,
+    "detail": "refused: wrong_key_or_metadata"
+   },
+   {
+    "group": "metadata",
+    "check": "salt changed",
+    "passed": true,
+    "detail": "refused: wrong_key_or_metadata"
+   },
+   {
+    "group": "metadata",
+    "check": "epoch changed",
+    "passed": true,
+    "detail": "refused: mapping_mismatch"
+   },
+   {
+    "group": "metadata",
+    "check": "epoch and fingerprint both changed consistently",
+    "passed": true,
+    "detail": "refused: wrong_key_or_metadata"
+   },
+   {
+    "group": "metadata",
+    "check": "unknown entry added",
+    "passed": true,
+    "detail": "refused: invalid_envelope"
+   },
+   {
+    "group": "nonces",
+    "check": "nonce, salt and message id all unique over 2000 messages",
+    "passed": true,
+    "detail": "each message also has its own derived key"
+   },
+   {
+    "group": "replay",
+    "check": "first opening on a receiver",
+    "passed": true,
+    "detail": "accepted once"
+   },
+   {
+    "group": "replay",
+    "check": "same message sent again",
+    "passed": true,
+    "detail": "refused: replay_detected"
+   },
+   {
+    "group": "replay",
+    "check": "replay with a new message id",
+    "passed": true,
+    "detail": "refused: authentication_failed"
+   },
+   {
+    "group": "reference data",
+    "check": "catalogue not installed",
+    "passed": true,
+    "detail": "refused: catalogue_missing"
+   },
+   {
+    "group": "reference data",
+    "check": "installed catalogue has other content",
+    "passed": true,
+    "detail": "refused: catalogue_mismatch"
+   },
+   {
+    "group": "malformed records",
+    "check": "right ascension of 360",
+    "passed": true,
+    "detail": "refused: invalid_catalogue"
+   },
+   {
+    "group": "malformed records",
+    "check": "declination of 91",
+    "passed": true,
+    "detail": "refused: invalid_catalogue"
+   },
+   {
+    "group": "malformed records",
+    "check": "NaN position",
+    "passed": true,
+    "detail": "refused: invalid_catalogue"
+   },
+   {
+    "group": "malformed records",
+    "check": "infinite proper motion",
+    "passed": true,
+    "detail": "refused: invalid_catalogue"
+   },
+   {
+    "group": "malformed records",
+    "check": "missing cell",
+    "passed": true,
+    "detail": "refused: invalid_catalogue"
+   },
+   {
+    "group": "malformed records",
+    "check": "duplicate source",
+    "passed": true,
+    "detail": "refused: invalid_catalogue"
+   },
+   {
+    "group": "malformed records",
+    "check": "only one proper-motion component",
+    "passed": true,
+    "detail": "refused: invalid_catalogue"
+   },
+   {
+    "group": "malformed records",
+    "check": "negative source id",
+    "passed": true,
+    "detail": "refused: invalid_catalogue"
+   },
+   {
+    "group": "malformed records",
+    "check": "no rows",
+    "passed": true,
+    "detail": "refused: invalid_catalogue"
+   },
+   {
+    "group": "units and epochs",
+    "check": "unsupported unit",
+    "passed": true,
+    "detail": "refused: invalid_catalogue"
+   },
+   {
+    "group": "units and epochs",
+    "check": "epoch 'B1950.0'",
+    "passed": true,
+    "detail": "refused: invalid_input"
+   },
+   {
+    "group": "units and epochs",
+    "check": "epoch '1500'",
+    "passed": true,
+    "detail": "refused: invalid_input"
+   },
+   {
+    "group": "units and epochs",
+    "check": "epoch '2016-01-01'",
+    "passed": true,
+    "detail": "refused: invalid_input"
+   },
+   {
+    "group": "units and epochs",
+    "check": "epoch ''",
+    "passed": true,
+    "detail": "refused: invalid_input"
+   },
+   {
+    "group": "units and epochs",
+    "check": "epoch 'NaN'",
+    "passed": true,
+    "detail": "refused: invalid_input"
+   },
+   {
+    "group": "units and epochs",
+    "check": "epoch '2016.0000000001'",
+    "passed": true,
+    "detail": "refused: invalid_input"
+   },
+   {
+    "group": "units and epochs",
+    "check": "row epoch differs from the stated one",
+    "passed": true,
+    "detail": "refused: invalid_catalogue"
+   },
+   {
+    "group": "hostile astronomy",
+    "check": "attacker-chosen observations still give different keys for different system secrets",
+    "passed": true,
+    "detail": "the operating-system bytes are always mixed in whole"
+   },
+   {
+    "group": "no secrecy from the map",
+    "check": "star-index representation undone without any key",
+    "passed": true,
+    "detail": "expected: this encoding is public and is not protection"
+   },
+   {
+    "group": "no secrecy from the map",
+    "check": "message using that representation still needs the key",
+    "passed": true,
+    "detail": "refused without the key"
+   },
+   {
+    "group": "secret handling",
+    "check": "key does not appear in the exported file",
+    "passed": true,
+    "detail": "checked raw, hex and text forms"
+   },
+   {
+    "group": "secret handling",
+    "check": "key hidden in printed form",
+    "passed": true,
+    "detail": "SecretKey()"
+   }
+  ],
+  "passed": 44,
+  "total": 44,
+  "all_passed": true
+ }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="{{ token }}">
+<title>COSMOMINE</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<nav id="nav" aria-label="Sections">
+  <p class="brand">COSMOMINE<small>Research prototype {{ version }}</small></p>
+  <a href="#overview">Overview</a>
+  <a href="#catalogues">Catalogues</a>
+  <a href="#map">Celestial map</a>
+  <a href="#keys">Keys</a>
+  <a href="#encrypt">Encrypt</a>
+  <a href="#decrypt">Decrypt</a>
+  <a href="#entropy">Entropy</a>
+  <a href="#diagnostics">Security checks</a>
+  <a href="#experiments">Experiments</a>
+  <div class="legend" aria-label="What the labels mean">
+    <p><span class="tag public">Public</span> safe to share</p>
+    <p><span class="tag secret">Secret</span> never share or export</p>
+    <p><span class="tag system">System</span> random, from your operating system</p>
+  </div>
+</nav>
+<main id="main" tabindex="-1"><noscript>This interface needs JavaScript. The command line works without it.</noscript></main>
+<div id="tip" role="status" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+{
+ "id": "20261230T173243Z-performance",
+ "experiment": "performance",
+ "title": "Experiment 4: performance",
+ "started_utc": "2026-12-30T17:32:43Z",
+ "seconds": 9.69,
+ "environment": {
+  "cosmomine": "0.1.0",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 4,
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cryptography": "51.0.1",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1"
+ },
+ "config": {
+  "catalogue": "gaia-dr3-sample-1000",
+  "other_catalogue": "gaia-dr2-sample-1000",
+  "epoch": "2026.5",
+  "count": 64,
+  "quantum_exponent": 10,
+  "seed": "cosmomine experiments 1",
+  "reproducibility": {
+   "in_process_runs": 20,
+   "subprocess_runs": 3,
+   "epochs": [
+    "2016",
+    "2026.5",
+    "2100"
+   ],
+   "counts": [
+    64,
+    1000
+   ]
+  },
+  "sensitivity": {
+   "epoch_steps": [
+    "0.00000001",
+    "0.00001",
+    "0.0001",
+    "0.001",
+    "0.01",
+    "0.1",
+    "1",
+    "10"
+   ],
+   "precision_decimals": [
+    12,
+    10,
+    9,
+    8,
+    7,
+    6
+   ]
+  },
+  "entropy": {
+   "stream_sequences": 100,
+   "sequence_bits": 100000,
+   "short_sequence_bits": 10000,
+   "estimator_bits": 1000000,
+   "remeasure_trials": 2000,
+   "remeasure_exponents": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "performance": {
+   "message_bytes": [
+    16,
+    1024,
+    65536,
+    1048576,
+    16777216
+   ],
+   "repeats": 30,
+   "map_counts": [
+    16,
+    64,
+    256,
+    1000
+   ]
+  },
+  "security": {
+   "nonce_messages": 2000
+  }
+ },
+ "results": {
+  "key_derivation": {
+   "hkdf_sha256": {
+    "median_ms": 0.002739,
+    "p10_ms": 0.002688,
+    "p90_ms": 0.002868,
+    "repeats": 300
+   },
+   "argon2id_64MiB_3_passes": {
+    "median_ms": 63.5923925,
+    "p10_ms": 59.416468,
+    "p90_ms": 70.515642,
+    "repeats": 10
+   }
+  },
+  "mapping": [
+   {
+    "stars": 16,
+    "median_ms": 1.8280345,
+    "p10_ms": 1.777933,
+    "p90_ms": 1.990255,
+    "repeats": 30,
+    "peak_bytes": 32992
+   },
+   {
+    "stars": 64,
+    "median_ms": 5.3434135000000005,
+    "p10_ms": 5.293253,
+    "p90_ms": 5.442548,
+    "repeats": 30,
+    "peak_bytes": 32992
+   },
+   {
+    "stars": 256,
+    "median_ms": 19.3663375,
+    "p10_ms": 19.101262,
+    "p90_ms": 21.448096,
+    "repeats": 30,
+    "peak_bytes": 83840
+   },
+   {
+    "stars": 1000,
+    "median_ms": 57.040253,
+    "p10_ms": 56.50085,
+    "p90_ms": 73.402917,
+    "repeats": 30,
+    "peak_bytes": 298680
+   }
+  ],
+  "messages": [
+   {
+    "suite": "AES-256-GCM",
+    "message_bytes": 16,
+    "encrypt": {
+     "median_ms": 5.841951,
+     "p10_ms": 5.771225,
+     "p90_ms": 5.968774,
+     "repeats": 30
+    },
+    "encrypt_map_ready": {
+     "median_ms": 0.08803050000000001,
+     "p10_ms": 0.083709,
+     "p90_ms": 0.111768,
+     "repeats": 30
+    },
+    "decrypt": {
+     "median_ms": 6.0018245,
+     "p10_ms": 5.881123,
+     "p90_ms": 6.222844,
+     "repeats": 30
+    },
+    "baseline_encrypt": {
+     "median_ms": 0.0049195,
+     "p10_ms": 0.004793,
+     "p90_ms": 0.005352,
+     "repeats": 30
+    },
+    "baseline_decrypt": {
+     "median_ms": 0.0040444999999999995,
+     "p10_ms": 0.003954,
+     "p90_ms": 0.004338,
+     "repeats": 30
+    },
+    "overhead_bytes": 1012,
+    "baseline_overhead_bytes": 60,
+    "peak_bytes_encrypt": 33048,
+    "baseline_peak_bytes_encrypt": 426
+   },
+   {
+    "suite": "AES-256-GCM",
+    "message_bytes": 1024,
+    "encrypt": {
+     "median_ms": 5.937310500000001,
+     "p10_ms": 5.834963,
+     "p90_ms": 6.328129,
+     "repeats": 30
+    },
+    "encrypt_map_ready": {
+     "median_ms": 0.08824599999999999,
+     "p10_ms": 0.084019,
+     "p90_ms": 0.114373,
+     "repeats": 30
+    },
+    "decrypt": {
+     "median_ms": 6.0316445000000005,
+     "p10_ms": 5.909023,
+     "p90_ms": 6.355111,
+     "repeats": 30
+    },
+    "baseline_encrypt": {
+     "median_ms": 0.0051875,
+     "p10_ms": 0.00501,
+     "p90_ms": 0.005918,
+     "repeats": 30
+    },
+    "baseline_decrypt": {
+     "median_ms": 0.0044295,
+     "p10_ms": 0.004246,
+     "p90_ms": 0.004586,
+     "repeats": 30
+    },
+    "overhead_bytes": 1012,
+    "baseline_overhead_bytes": 60,
+    "peak_bytes_encrypt": 33048,
+    "baseline_peak_bytes_encrypt": 2442
+   },
+   {
+    "suite": "AES-256-GCM",
+    "message_bytes": 65536,
+    "encrypt": {
+     "median_ms": 5.925124,
+     "p10_ms": 5.834616,
+     "p90_ms": 6.07566,
+     "repeats": 30
+    },
+    "encrypt_map_ready": {
+     "median_ms": 0.0954705,
+     "p10_ms": 0.091062,
+     "p90_ms": 0.126615,
+     "repeats": 30
+    },
+    "decrypt": {
+     "median_ms": 6.049084,
+     "p10_ms": 5.941505,
+     "p90_ms": 6.237857,
+     "repeats": 30
+    },
+    "baseline_encrypt": {
+     "median_ms": 0.012647499999999999,
+     "p10_ms": 0.012357,
+     "p90_ms": 0.013962,
+     "repeats": 30
+    },
+    "baseline_decrypt": {
+     "median_ms": 0.011741,
+     "p10_ms": 0.011586,
+     "p90_ms": 0.015913,
+     "repeats": 30
+    },
+    "overhead_bytes": 1012,
+    "baseline_overhead_bytes": 60,
+    "peak_bytes_encrypt": 218884,
+    "baseline_peak_bytes_encrypt": 131466
+   },
+   {
+    "suite": "AES-256-GCM",
+    "message_bytes": 1048576,
+    "encrypt": {
+     "median_ms": 6.6162685,
+     "p10_ms": 6.400694,
+     "p90_ms": 6.77091,
+     "repeats": 30
+    },
+    "encrypt_map_ready": {
+     "median_ms": 0.40430849999999996,
+     "p10_ms": 0.344207,
+     "p90_ms": 0.543539,
+     "repeats": 30
+    },
+    "decrypt": {
+     "median_ms": 6.4262865,
+     "p10_ms": 6.338527,
+     "p90_ms": 6.608494,
+     "repeats": 30
+    },
+    "baseline_encrypt": {
+     "median_ms": 0.21702100000000002,
+     "p10_ms": 0.192553,
+     "p90_ms": 0.274395,
+     "repeats": 30
+    },
+    "baseline_decrypt": {
+     "median_ms": 0.25061500000000003,
+     "p10_ms": 0.224079,
+     "p90_ms": 0.298003,
+     "repeats": 30
+    },
+    "overhead_bytes": 1012,
+    "baseline_overhead_bytes": 60,
+    "peak_bytes_encrypt": 3168120,
+    "baseline_peak_bytes_encrypt": 2097546
+   },
+   {
+    "suite": "AES-256-GCM",
+    "message_bytes": 16777216,
+    "encrypt": {
+     "median_ms": 14.0813955,
+     "p10_ms": 13.465752,
+     "p90_ms": 14.952846,
+     "repeats": 10
+    },
+    "encrypt_map_ready": {
+     "median_ms": 4.7183125,
+     "p10_ms": 4.36272,
+     "p90_ms": 5.373798,
+     "repeats": 10
+    },
+    "decrypt": {
+     "median_ms": 13.366378000000001,
+     "p10_ms": 13.202889,
+     "p90_ms": 13.770886,
+     "repeats": 10
+    },
+    "baseline_encrypt": {
+     "median_ms": 3.9952155,
+     "p10_ms": 3.775073,
+     "p90_ms": 4.942272,
+     "repeats": 10
+    },
+    "baseline_decrypt": {
+     "median_ms": 3.850167,
+     "p10_ms": 3.742101,
+     "p90_ms": 4.451497,
+     "repeats": 10
+    },
+    "overhead_bytes": 1012,
+    "baseline_overhead_bytes": 60,
+    "peak_bytes_encrypt": 50354040,
+    "baseline_peak_bytes_encrypt": 33554826
+   },
+   {
+    "suite": "ChaCha20-Poly1305",
+    "message_bytes": 16,
+    "encrypt": {
+     "median_ms": 7.004867,
+     "p10_ms": 6.912297,
+     "p90_ms": 7.15772,
+     "repeats": 30
+    },
+    "encrypt_map_ready": {
+     "median_ms": 0.10711799999999999,
+     "p10_ms": 0.101926,
+     "p90_ms": 0.133469,
+     "repeats": 30
+    },
+    "decrypt": {
+     "median_ms": 7.481729,
+     "p10_ms": 7.122043,
+     "p90_ms": 7.685405,
+     "repeats": 30
+    },
+    "baseline_encrypt": {
+     "median_ms": 0.005552,
+     "p10_ms": 0.005408,
+     "p90_ms": 0.005864,
+     "repeats": 30
+    },
+    "baseline_decrypt": {
+     "median_ms": 0.0048365,
+     "p10_ms": 0.004658,
+     "p90_ms": 0.005119,
+     "repeats": 30
+    },
+    "overhead_bytes": 1018,
+    "baseline_overhead_bytes": 60,
+    "peak_bytes_encrypt": 33048,
+    "baseline_peak_bytes_encrypt": 426
+   },
+   {
+    "suite": "ChaCha20-Poly1305",
+    "message_bytes": 1024,
+    "encrypt": {
+     "median_ms": 7.254224000000001,
+     "p10_ms": 7.158557,
+     "p90_ms": 7.539681,
+     "repeats": 30
+    },
+    "encrypt_map_ready": {
+     "median_ms": 0.109929,
+     "p10_ms": 0.104772,
+     "p90_ms": 0.124177,
+     "repeats": 30
+    },
+    "decrypt": {
+     "median_ms": 7.655590500000001,
+     "p10_ms": 7.318015,
+     "p90_ms": 7.744546,
+     "repeats": 30
+    },
+    "baseline_encrypt": {
+     "median_ms": 0.008396,
+     "p10_ms": 0.008231,
+     "p90_ms": 0.008717,
+     "repeats": 30
+    },
+    "baseline_decrypt": {
+     "median_ms": 0.0075390000000000006,
+     "p10_ms": 0.007328,
+     "p90_ms": 0.007839,
+     "repeats": 30
+    },
+    "overhead_bytes": 1018,
+    "baseline_overhead_bytes": 60,
+    "peak_bytes_encrypt": 33048,
+    "baseline_peak_bytes_encrypt": 2442
+   },
+   {
+    "suite": "ChaCha20-Poly1305",
+    "message_bytes": 65536,
+    "encrypt": {
+     "median_ms": 7.376487,
+     "p10_ms": 7.216565,
+     "p90_ms": 7.533629,
+     "repeats": 30
+    },
+    "encrypt_map_ready": {
+     "median_ms": 0.139604,
+     "p10_ms": 0.12949,
+     "p90_ms": 0.166878,
+     "repeats": 30
+    },
+    "decrypt": {
+     "median_ms": 7.332050499999999,
+     "p10_ms": 7.167332,
+     "p90_ms": 7.455204,
+     "repeats": 30
+    },
+    "baseline_encrypt": {
+     "median_ms": 0.029054499999999997,
+     "p10_ms": 0.028733,
+     "p90_ms": 0.034253,
+     "repeats": 30
+    },
+    "baseline_decrypt": {
+     "median_ms": 0.028664500000000002,
+     "p10_ms": 0.028274,
+     "p90_ms": 0.038567,
+     "repeats": 30
+    },
+    "overhead_bytes": 1018,
+    "baseline_overhead_bytes": 60,
+    "peak_bytes_encrypt": 219018,
+    "baseline_peak_bytes_encrypt": 131466
+   },
+   {
+    "suite": "ChaCha20-Poly1305",
+    "message_bytes": 1048576,
+    "encrypt": {
+     "median_ms": 8.195973,
+     "p10_ms": 8.094688,
+     "p90_ms": 8.362918,
+     "repeats": 30
+    },
+    "encrypt_map_ready": {
+     "median_ms": 0.5976075000000001,
+     "p10_ms": 0.576405,
+     "p90_ms": 0.650453,
+     "repeats": 30
+    },
+    "decrypt": {
+     "median_ms": 8.038875,
+     "p10_ms": 7.92319,
+     "p90_ms": 8.643819,
+     "repeats": 30
+    },
+    "baseline_encrypt": {
+     "median_ms": 0.4155415,
+     "p10_ms": 0.38807,
+     "p90_ms": 0.444283,
+     "repeats": 30
+    },
+    "baseline_decrypt": {
+     "median_ms": 0.43433,
+     "p10_ms": 0.413705,
+     "p90_ms": 0.467336,
+     "repeats": 30
+    },
+    "overhead_bytes": 1018,
+    "baseline_overhead_bytes": 60,
+    "peak_bytes_encrypt": 3168138,
+    "baseline_peak_bytes_encrypt": 2097546
+   },
+   {
+    "suite": "ChaCha20-Poly1305",
+    "message_bytes": 16777216,
+    "encrypt": {
+     "median_ms": 19.0399645,
+     "p10_ms": 18.800349,
+     "p90_ms": 19.977273,
+     "repeats": 10
+    },
+    "encrypt_map_ready": {
+     "median_ms": 8.881772999999999,
+     "p10_ms": 8.720781,
+     "p90_ms": 9.068542,
+     "repeats": 10
+    },
+    "decrypt": {
+     "median_ms": 19.999854,
+     "p10_ms": 19.80341,
+     "p90_ms": 21.27611,
+     "repeats": 10
+    },
+    "baseline_encrypt": {
+     "median_ms": 8.138583,
+     "p10_ms": 8.108006,
+     "p90_ms": 8.268348,
+     "repeats": 10
+    },
+    "baseline_decrypt": {
+     "median_ms": 8.0768705,
+     "p10_ms": 7.963179,
+     "p90_ms": 8.209579,
+     "repeats": 10
+    },
+    "overhead_bytes": 1018,
+    "baseline_overhead_bytes": 60,
+    "peak_bytes_encrypt": 50354006,
+    "baseline_peak_bytes_encrypt": 33554826
+   }
+  ],
+  "notes": [
+   "The baseline uses the same library, cipher, HKDF, salt and nonce sizes, so the difference is the celestial map plus metadata handling.",
+   "encrypt_map_ready excludes building the map, as when several messages share one configuration.",
+   "peak_bytes counts Python-managed memory only; memory used inside OpenSSL is not included. Argon2id uses 64 MiB there by design.",
+   "Times depend on the machine. Compare ratios, not absolute values."
+  ]
+ }
+}
